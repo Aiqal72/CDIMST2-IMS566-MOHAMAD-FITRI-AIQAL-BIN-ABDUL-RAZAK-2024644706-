@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC508 Course Detail</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+.card { transition: all 0.25s ease; }
+.card:hover { transform: translateY(-4px); }
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 min-h-screen">
+
+<div class="p-4 sm:p-6 lg:p-10">
+<div class="max-w-5xl mx-auto">
+
+<div class="bg-white/80 backdrop-blur-xl shadow-2xl rounded-3xl p-6 sm:p-10 border border-white/40">
+
+<!-- HEADER -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+
+<div>
+<h1 class="text-4xl sm:text-5xl font-black text-slate-800">CSC508</h1>
+<p class="text-slate-600 text-lg sm:text-xl mt-2">Programming II</p>
+</div>
+
+<div class="bg-gradient-to-tr from-indigo-500 to-purple-600 p-5 rounded-3xl shadow-lg">
+<i class="bi bi-code-slash text-4xl text-white"></i>
+</div>
+
+</div>
+
+<!-- INFO -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+
+<div class="card bg-white p-6 rounded-2xl shadow border">
+<p class="text-slate-500">Lecturer</p>
+<h2 class="text-2xl font-bold mt-2">Mr. Ali</h2>
+</div>
+
+<div class="card bg-white p-6 rounded-2xl shadow border">
+<p class="text-slate-500">Credit Hour</p>
+<h2 class="text-2xl font-bold mt-2">4 Credit Hours</h2>
+</div>
+
+<div class="card bg-white p-6 rounded-2xl shadow border">
+<p class="text-slate-500">Class Schedule</p>
+<h2 class="text-2xl font-bold mt-2">Wednesday, 10:00 AM – 1:00 PM</h2>
+</div>
+
+<div class="card bg-white p-6 rounded-2xl shadow border">
+<p class="text-slate-500">Classroom</p>
+<h2 class="text-2xl font-bold mt-2">Computer Lab 2</h2>
+</div>
+
+</div>
+
+<!-- DESCRIPTION -->
+<div class="mt-10 bg-slate-50 p-6 sm:p-8 rounded-3xl border">
+
+<h2 class="text-2xl font-bold text-slate-800 mb-5">Course Description</h2>
+
+<p class="text-slate-600 leading-8">
+CSC508 focuses on programming fundamentals and advanced concepts including object-oriented programming, data structures, file handling, and problem-solving techniques using structured development approaches.
+</p>
+
+</div>
+
+<!-- TOPICS -->
+<div class="mt-8 bg-white p-6 sm:p-8 rounded-3xl shadow border">
+
+<h2 class="text-2xl font-bold text-slate-800 mb-5">Course Topics</h2>
+
+<ul class="space-y-3 text-slate-600">
+<li>✔ Object-Oriented Programming (OOP)</li>
+<li>✔ Functions & Modular Programming</li>
+<li>✔ Data Structures</li>
+<li>✔ File Handling</li>
+<li>✔ Problem Solving Techniques</li>
+</ul>
+
+</div>
+
+<!-- BUTTON -->
+<div class="mt-10">
+<a href="courses.html"
+class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-2xl shadow-lg">
+<i class="bi bi-arrow-left"></i> Back to Courses
+</a>
+</div>
+
+</div>
+</div>
+</div>
+
+</body>
+</html>

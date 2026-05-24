@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pro Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 to-slate-200 overflow-x-hidden">
+
+<!-- MOBILE TOP BAR -->
+<div class="lg:hidden fixed top-0 left-0 right-0 bg-slate-900 text-white flex justify-between items-center p-4 z-50">
+  <h1 class="font-bold text-sm">Student Portal</h1>
+  <button id="menuBtn" class="text-3xl"><i class="bi bi-list"></i></button>
+</div>
+
+<div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40 lg:hidden"></div>
+
+<div class="flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside id="sidebar"
+class="fixed lg:static top-0 left-0 h-screen bg-slate-900 text-white
+w-72 lg:w-20 xl:w-72 p-6 space-y-6
+transform -translate-x-full lg:translate-x-0 transition duration-300 z-50 overflow-y-auto">
+
+<div class="flex items-center gap-3">
+<div class="bg-blue-600 w-12 h-12 rounded-2xl flex items-center justify-center">
+<i class="bi bi-mortarboard-fill"></i>
+</div>
+
+<div class="hidden xl:block">
+<h1 class="font-bold">Student Portal</h1>
+<p class="text-xs text-slate-400">Academic System</p>
+</div>
+</div>
+
+<ul class="space-y-2 text-sm">
+
+<li><a href="dashboard.html" class="flex gap-3 p-3 rounded-xl bg-blue-600">
+<i class="bi bi-house-door-fill"></i><span class="hidden xl:inline">Dashboard</span></a></li>
+
+<li><a href="profile.html" class="flex gap-3 p-3 rounded-xl hover:bg-slate-800">
+<i class="bi bi-person-circle"></i><span class="hidden xl:inline">Profile</span></a></li>
+
+<li><a href="courses.html" class="flex gap-3 p-3 rounded-xl hover:bg-slate-800">
+<i class="bi bi-book-fill"></i><span class="hidden xl:inline">Courses</span></a></li>
+
+<li><a href="attendance.html" class="flex gap-3 p-3 rounded-xl hover:bg-slate-800">
+<i class="bi bi-calendar-check-fill"></i><span class="hidden xl:inline">Attendance</span></a></li>
+
+<li><a href="index.html" class="flex gap-3 p-3 rounded-xl hover:bg-red-600">
+<i class="bi bi-box-arrow-right"></i><span class="hidden xl:inline">Logout</span></a></li>
+
+</ul>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 p-4 sm:p-6 lg:p-10 mt-16 lg:mt-0">
+
+<div class="max-w-6xl mx-auto">
+
+<!-- HERO -->
+<div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl shadow-lg p-6 sm:p-10">
+
+<div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+
+<div>
+<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+Hello, Mohamad Fitri Aiqal 👋
+</h1>
+<p class="mt-2 text-blue-100 text-sm sm:text-base lg:text-lg">
+Welcome back to your academic portal.
+</p>
+</div>
+
+<img class="w-28 sm:w-36 lg:w-56"
+src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+
+</div>
+</div>
+
+<!-- CARDS -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
+
+<div class="bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
+<p class="text-slate-500 text-sm">Total Courses</p>
+<h1 class="text-3xl font-bold mt-2">3</h1>
+</div>
+
+<div class="bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
+<p class="text-slate-500 text-sm">Attendance</p>
+<h1 class="text-3xl font-bold mt-2 text-blue-600">92%</h1>
+</div>
+
+<div class="bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
+<p class="text-slate-500 text-sm">GPA</p>
+<h1 class="text-3xl font-bold mt-2 text-green-600">3.75</h1>
+</div>
+
+<div class="bg-white rounded-2xl p-5 shadow hover:shadow-md transition">
+<p class="text-slate-500 text-sm">Notifications</p>
+<h1 class="text-3xl font-bold mt-2 text-yellow-600">8</h1>
+</div>
+
+</div>
+
+<!-- CHART -->
+<div class="bg-white rounded-3xl shadow p-6 sm:p-8 mt-6">
+
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-2xl font-bold text-slate-800">Attendance Analytics</h2>
+<p class="text-slate-500 text-sm">Performance over 6 months</p>
+</div>
+
+<i class="bi bi-graph-up text-3xl text-blue-600"></i>
+</div>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+</main>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+const sidebar=document.getElementById("sidebar");
+const menuBtn=document.getElementById("menuBtn");
+const overlay=document.getElementById("overlay");
+
+menuBtn.addEventListener("click",()=>{
+  sidebar.classList.toggle("-translate-x-full");
+  overlay.classList.toggle("hidden");
+});
+
+overlay.addEventListener("click",()=>{
+  sidebar.classList.add("-translate-x-full");
+  overlay.classList.add("hidden");
+});
+
+new Chart(document.getElementById("chart"), {
+  type: "line",
+  data: {
+    labels: ["Jan","Feb","Mar","Apr","May","Jun"],
+    datasets: [{
+      label: "Attendance",
+      data: [80,85,90,88,92,95],
+      borderColor: "#2563eb",
+      backgroundColor: "rgba(37,99,235,0.1)",
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+</script>
+
+</body>
+</html>

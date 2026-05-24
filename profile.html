@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile | Student Portal</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+.card-hover {
+    transition: all 0.25s ease;
+}
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.glow {
+    box-shadow: 0 0 0 6px rgba(59,130,246,0.15);
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 to-slate-200 overflow-x-hidden">
+
+<!-- MOBILE TOP BAR -->
+<div class="lg:hidden fixed top-0 left-0 right-0 bg-slate-900 text-white flex justify-between items-center p-4 z-50 shadow-lg">
+    <h1 class="font-bold text-sm tracking-wide">Student Portal</h1>
+    <button id="menuBtn" class="text-3xl">
+        <i class="bi bi-list"></i>
+    </button>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40 lg:hidden"></div>
+
+<div class="flex min-h-screen">
+
+<!-- SIDEBAR -->
+<aside id="sidebar"
+class="fixed lg:static top-0 left-0 h-screen bg-slate-900 text-white
+w-72 lg:w-20 xl:w-72
+p-6 space-y-6
+transform -translate-x-full lg:translate-x-0
+transition-all duration-300 z-50 overflow-y-auto shadow-2xl">
+
+<div class="flex items-center gap-3">
+<div class="bg-gradient-to-br from-blue-500 to-indigo-600 w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg">
+<i class="bi bi-mortarboard-fill text-2xl"></i>
+</div>
+
+<div class="hidden xl:block">
+<h1 class="font-bold tracking-wide">Student Portal</h1>
+<p class="text-xs text-slate-400">Academic System</p>
+</div>
+</div>
+
+<ul class="space-y-2">
+
+<li>
+<a href="dashboard.html" class="flex items-center gap-3 hover:bg-slate-800 p-3 rounded-xl transition">
+<i class="bi bi-house-door-fill"></i>
+<span class="hidden lg:hidden xl:inline">Dashboard</span>
+</a>
+</li>
+
+<li>
+<a href="profile.html" class="flex items-center gap-3 bg-blue-600 p-3 rounded-xl shadow-md">
+<i class="bi bi-person-circle"></i>
+<span class="hidden lg:hidden xl:inline">Profile</span>
+</a>
+</li>
+
+<li>
+<a href="courses.html" class="flex items-center gap-3 hover:bg-slate-800 p-3 rounded-xl transition">
+<i class="bi bi-book-fill"></i>
+<span class="hidden lg:hidden xl:inline">Courses</span>
+</a>
+</li>
+
+<li>
+<a href="attendance.html" class="flex items-center gap-3 hover:bg-slate-800 p-3 rounded-xl transition">
+<i class="bi bi-calendar-check-fill"></i>
+<span class="hidden lg:hidden xl:inline">Attendance</span>
+</a>
+</li>
+
+<li>
+<a href="index.html" class="flex items-center gap-3 hover:bg-red-600 p-3 rounded-xl transition">
+<i class="bi bi-box-arrow-right"></i>
+<span class="hidden lg:hidden xl:inline">Logout</span>
+</a>
+</li>
+
+</ul>
+
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 mt-16 lg:mt-0">
+
+<div class="max-w-5xl mx-auto">
+
+<div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl p-6 sm:p-10 border border-white">
+
+<div class="flex flex-col lg:flex-row items-center gap-10">
+
+<!-- PROFILE IMAGE (NO GREEN CIRCLE) -->
+<div class="relative">
+    <img
+    src="photo_normal-removebg-preview (1).png"
+    class="w-36 sm:w-44 lg:w-48 h-36 sm:h-44 lg:h-48 rounded-full glow border-4 border-white shadow-xl">
+</div>
+
+<!-- INFO -->
+<div class="flex-1 text-center lg:text-left">
+
+<h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-800 tracking-wide">
+MOHAMAD FITRI AIQAL BIN ABDUL RAZAK
+</h1>
+
+<p class="text-slate-500 mt-2 text-sm sm:text-base lg:text-lg">
+Degree in Information System Management
+</p>
+
+<!-- GRID -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-8">
+
+<div class="bg-slate-50 card-hover p-5 rounded-2xl border">
+<p class="text-slate-500 text-sm">Student ID</p>
+<h3 class="font-bold text-lg mt-2">2024644706</h3>
+</div>
+
+<div class="bg-slate-50 card-hover p-5 rounded-2xl border">
+<p class="text-slate-500 text-sm">Semester</p>
+<h3 class="font-bold text-lg mt-2">Semester 4</h3>
+</div>
+
+<div class="bg-slate-50 card-hover p-5 rounded-2xl border">
+<p class="text-slate-500 text-sm">Email</p>
+<h3 class="font-bold text-lg mt-2">12345student@email.com</h3>
+</div>
+
+<div class="bg-slate-50 card-hover p-5 rounded-2xl border">
+<p class="text-slate-500 text-sm">Phone</p>
+<h3 class="font-bold text-lg mt-2">012-3456789</h3>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-2xl mt-8 border">
+
+<h2 class="text-xl lg:text-2xl font-bold text-slate-800 mb-3">
+About Student
+</h2>
+
+<p class="text-slate-600 leading-7 text-sm sm:text-base">
+Passionate student in Information Management with
+interest in web development, and
+database systems. Currently focusing on advanced
+web application development projects.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+const sidebar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menuBtn");
+const overlay = document.getElementById("overlay");
+
+menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("-translate-x-full");
+    overlay.classList.toggle("hidden");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.add("-translate-x-full");
+    sidebar.classList.add("-translate-x-full");
+    overlay.classList.add("hidden");
+});
+</script>
+
+</body>
+</html>
